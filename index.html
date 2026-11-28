@@ -705,7 +705,7 @@ async function loadImpact(){
     let dn=null;try{dn=new Intl.DisplayNames(['ar'],{type:'region'})}catch(e){}
     $('#stCty').textContent=ar(cs.length);$('#stCtyL').textContent=plural(cs.length,['دولة','دولتان','دول','دولةً']);$('#stCtyBox').style.display='';
     const flag=c=>c.toUpperCase().replace(/./g,ch=>String.fromCodePoint(127397+ch.charCodeAt(0)));
-    $('#ctyList').innerHTML=cs.slice(0,12).map(c=>`<span>${flag(c.code)} ${dn?dn.of(c.code.toUpperCase()):c.code}</span>`).join('')+(cs.length>12?`<span>و${ar(cs.length-12)} أخرى</span>`:'');
+    $('#ctyList').innerHTML=cs.slice(0,5).map(c=>`<span>${flag(c.code)} ${dn?dn.of(c.code.toUpperCase()):c.code}</span>`).join('')+(cs.length>5?`<span>و${ar(cs.length-5)} أخرى</span>`:'');
     $('#ctyList').classList.add('on');
   }catch(e){}
 }
