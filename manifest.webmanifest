@@ -1,0 +1,16 @@
+{
+  "name": "ترياق القلوب — مبادرة صلة",
+  "short_name": "ترياق القلوب",
+  "description": "تأملات وتدبرات في سورة الفاتحة في سبعة أوراد يومية",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "dir": "rtl",
+  "lang": "ar",
+  "background_color": "#F8F8FA",
+  "theme_color": "#2A3242",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+  ]
+}

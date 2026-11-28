@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ترياق القلوب — تأملات وتدبرات في سورة الفاتحة | مبادرة صلة</title>
+<meta name="description" content="ترياق القلوب: تأملات وتدبرات في سورة الفاتحة، مقسّمة إلى سبعة أوراد يومية تتابع فيها إنجازك. من إصدارات مبادرة صلة.">
+<meta name="theme-color" content="#2A3242">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ترياق القلوب — سبعة أوراد في تدبر الفاتحة">
+<meta property="og:description" content="تأملات وتدبرات في سورة الفاتحة، على هيئة أوراد يومية تتابع فيها إنجازك. مبادرة صلة.">
+<meta property="og:image" content="https://silllahs.github.io/tiryaq/og.jpg">
+<meta property="og:url" content="https://silllahs.github.io/tiryaq/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#2A3242;--maroon:#7A2E22;--slate:#848D9A;--paper:#F8F8FA;--mist:#DFE5EC;--fog:#BDC7D4;
+  --maroon-soft:#7A2E2214;--navy-soft:#2A324210;
+  --arch:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 100V42C0 22 22 8 50 0C78 8 100 22 100 42V100Z'/%3E%3C/svg%3E");
+  --ease:cubic-bezier(.2,.8,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;background:var(--paper);color:var(--navy);line-height:1.8;overflow-x:hidden}
+body.lock{overflow:hidden}
+a{color:inherit}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+.q{font-family:"Amiri",serif}
+.wrap{max-width:980px;margin:auto;padding:0 20px}
+
+/* ===== Hero ===== */
+.hero{position:relative;background:linear-gradient(180deg,var(--mist),#e9edf2 60%,var(--paper));padding:28px 0 40px;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:-20% -30% auto auto;width:70%;height:90%;background:radial-gradient(closest-side,#ffffffcc,transparent);transform:rotate(-20deg);pointer-events:none}
+.topbar{display:flex;align-items:center;justify-content:space-between;position:relative;z-index:2}
+.topbar img{height:34px}
+.topbar .pill{font-size:13px;background:#fff9;border:1px solid #fff;padding:6px 14px;border-radius:99px;text-decoration:none;backdrop-filter:blur(6px)}
+.archbox{position:relative;margin:26px auto 0;max-width:460px;aspect-ratio:.82;background:#fff;-webkit-mask:var(--arch) center/100% 100% no-repeat;mask:var(--arch) center/100% 100% no-repeat;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:0 34px 40px;text-align:center}
+.archbox:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#fff 40%,#f2f5f8);z-index:-1}
+.archbox .t{width:92%;max-width:380px;margin-bottom:6px;animation:rise 1.2s var(--ease) both}
+.archbox .sub{font-size:19px;color:var(--navy);font-weight:500;animation:rise 1.2s .15s var(--ease) both}
+.archbox .sub b{display:block;color:var(--maroon);font-weight:600}
+.archbox .by{font-size:13px;color:var(--slate);margin-top:10px;animation:rise 1.2s .3s var(--ease) both}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.hadith{max-width:560px;margin:26px auto 0;text-align:center;position:relative;z-index:2}
+.hadith p{font-family:"Amiri",serif;font-size:21px;line-height:1.9}
+.hadith small{display:block;color:var(--slate);font-size:13px;margin-top:4px}
+.cta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:22px;position:relative;z-index:2}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 26px;border-radius:14px;font-weight:600;font-size:16px;text-decoration:none;transition:transform .25s var(--ease),box-shadow .25s}
+.btn:active{transform:scale(.97)}
+.btn-main{background:var(--navy);color:#fff;box-shadow:0 10px 24px -10px var(--navy)}
+.btn-main:hover{box-shadow:0 14px 30px -10px var(--navy)}
+.btn-ghost{background:#fff;border:1px solid var(--fog)}
+.btn-maroon{background:var(--maroon);color:#fff;box-shadow:0 10px 24px -10px var(--maroon)}
+
+/* ===== Today ===== */
+.today{margin-top:-6px;position:relative;z-index:3}
+.today-card{background:var(--navy);color:#fff;border-radius:24px;padding:24px;display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center;box-shadow:0 24px 50px -24px #2A3242aa;overflow:hidden;position:relative}
+.today-card:before{content:"";position:absolute;width:260px;height:260px;left:-90px;bottom:-140px;border-radius:50%;background:radial-gradient(closest-side,#7A2E2266,transparent)}
+.rose{width:150px;height:150px;position:relative}
+.rose svg{width:100%;height:100%;transform:rotate(-90deg)}
+.rose .seg{fill:none;stroke-width:12;stroke-linecap:round;transition:stroke 1s var(--ease),opacity 1s}
+.rose .center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.rose .center b{font-family:"Amiri",serif;font-size:38px;line-height:1}
+.rose .center span{font-size:11px;opacity:.75;margin-top:4px}
+.today-card h2{font-size:13px;font-weight:500;opacity:.7;letter-spacing:.5px}
+.today-card h3{font-family:"Amiri",serif;font-size:26px;line-height:1.5;margin:2px 0 4px}
+.today-card .meta{font-size:13px;opacity:.75}
+.today-card .btn{margin-top:14px;background:#fff;color:var(--navy)}
+.save-note{font-size:12px;color:var(--slate);text-align:center;margin-top:10px}
+
+/* ===== Section heads ===== */
+.sec{padding-top:56px;padding-bottom:10px}
+.sec-head{text-align:center;margin-bottom:28px}
+.sec-head .kicker{color:var(--maroon);font-size:13px;font-weight:600;letter-spacing:1px}
+.sec-head h2{font-family:"Amiri",serif;font-size:32px;line-height:1.4}
+.sec-head p{color:var(--slate);font-size:15px;max-width:560px;margin:6px auto 0}
+
+/* ===== Journey (الصراط) ===== */
+.path{position:relative;padding-right:0}
+.path:before{content:"";position:absolute;top:30px;bottom:30px;right:31px;width:2px;background:repeating-linear-gradient(180deg,var(--fog) 0 8px,transparent 8px 14px)}
+.path .fill{position:absolute;top:30px;right:31px;width:2px;background:var(--maroon);height:0;transition:height 1.2s var(--ease)}
+.st{position:relative;display:grid;grid-template-columns:64px minmax(0,1fr);gap:16px;margin-bottom:18px;opacity:0;transform:translateY(16px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.st.in{opacity:1;transform:none}
+.st .node{width:64px;height:76px;background:#fff;-webkit-mask:var(--arch) center/100% 100% no-repeat;mask:var(--arch) center/100% 100% no-repeat;display:flex;align-items:flex-end;justify-content:center;padding-bottom:12px;font-family:"Amiri",serif;font-size:26px;font-weight:700;color:var(--slate);position:relative;z-index:1;transition:background .5s,color .5s}
+.st .node-wrap{filter:drop-shadow(0 6px 10px #2A324222)}
+.st.done .node{background:var(--maroon);color:#fff}
+.st.prog .node{background:var(--navy);color:#fff}
+.st .card{background:#fff;border:1px solid #e6eaef;border-radius:20px;padding:18px 20px;cursor:pointer;transition:transform .3s var(--ease),box-shadow .3s,border-color .3s;text-align:right;width:100%}
+.st .card:hover{transform:translateY(-3px);box-shadow:0 16px 30px -18px #2A324266;border-color:var(--fog)}
+.st .row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.st .num{font-size:12px;color:var(--maroon);font-weight:600}
+.st h3{font-family:"Amiri",serif;font-size:23px;line-height:1.5;margin:2px 0}
+.st .ayah{font-family:"Amiri",serif;font-size:18px;color:var(--slate);line-height:1.9}
+.st .info{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--slate);margin-top:8px}
+.chip{font-size:12px;padding:3px 12px;border-radius:99px;background:var(--navy-soft);color:var(--slate);white-space:nowrap}
+.st.done .chip{background:var(--maroon-soft);color:var(--maroon)}
+.st.prog .chip{background:var(--navy);color:#fff}
+.bar{height:5px;border-radius:9px;background:var(--mist);margin-top:12px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--navy);border-radius:9px;width:0;transition:width 1s var(--ease)}
+.st.done .bar i{background:var(--maroon)}
+
+/* ===== Index ===== */
+.toc{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.toc button{display:flex;justify-content:space-between;align-items:center;background:#fff;border:1px solid #e6eaef;border-radius:14px;padding:14px 18px;text-align:right;transition:border-color .25s,transform .25s var(--ease)}
+.toc button:hover{border-color:var(--maroon);transform:translateY(-2px)}
+.toc .q{font-size:19px}
+.toc small{color:var(--slate);font-size:12px;white-space:nowrap;margin-right:10px}
+
+/* ===== Certificate ===== */
+.cert{background:linear-gradient(160deg,#fff,var(--mist));border:1px solid #e6eaef;border-radius:24px;padding:28px;text-align:center}
+.cert.locked{opacity:.7}
+.cert .lockmsg{color:var(--slate);font-size:15px}
+.cert input{font:inherit;font-size:16px;padding:12px 16px;border-radius:12px;border:1px solid var(--fog);width:100%;max-width:340px;text-align:center;margin:14px 0 10px;background:#fff}
+.cert canvas{max-width:100%;border-radius:14px;margin-top:16px;box-shadow:0 20px 40px -22px #2A324288;display:none}
+
+/* ===== Footer ===== */
+footer{margin-top:60px;background:var(--navy);color:#fff;padding:40px 0 30px;text-align:center}
+footer .logo{height:40px;filter:brightness(0) invert(1);opacity:.95}
+footer p{opacity:.75;font-size:14px;margin-top:8px}
+.social{display:flex;justify-content:center;gap:10px;margin:20px 0;flex-wrap:wrap}
+.social a{width:42px;height:42px;border-radius:12px;background:#ffffff14;display:grid;place-items:center;transition:background .25s,transform .25s var(--ease)}
+.social a:hover{background:var(--maroon);transform:translateY(-3px)}
+.social svg{width:19px;height:19px;fill:#fff}
+.foot-links{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;font-size:13px;opacity:.8}
+.foot-links a,.foot-links button{text-decoration:underline;text-underline-offset:4px}
+.credit{margin-top:22px;font-size:12px;opacity:.55}
+
+/* ===== Reader ===== */
+.reader{position:fixed;inset:0;z-index:50;background:#EEF1F5;display:flex;flex-direction:column;transform:translateY(100%);transition:transform .5s var(--ease)}
+.reader.open{transform:none}
+.rbar{background:#fffffff2;backdrop-filter:blur(10px);border-bottom:1px solid #e3e7ec;padding:10px 14px calc(10px);padding-top:max(10px,env(safe-area-inset-top));display:flex;align-items:center;gap:10px}
+.rbar .ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--navy-soft);flex:none}
+.rbar .ic svg{width:20px;height:20px;stroke:var(--navy);fill:none;stroke-width:2}
+.rbar .ttl{flex:1;min-width:0}
+.rbar .ttl b{display:block;font-family:"Amiri",serif;font-size:19px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rbar .ttl small{font-size:12px;color:var(--slate)}
+.rprog{height:3px;background:var(--mist)}
+.rprog i{display:block;height:100%;width:0;background:var(--maroon);transition:width .4s}
+.rbody{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:18px 12px 40px}
+.pg{max-width:720px;margin:0 auto 16px;background:#fff;border-radius:6px;box-shadow:0 10px 30px -18px #2A324266;overflow:hidden;position:relative}
+.pg img{display:block;width:100%;height:auto;aspect-ratio:991/1406;transition:filter .3s}
+.pg .no{position:absolute;bottom:8px;left:10px;font-size:11px;color:var(--slate);background:#fffd;padding:1px 8px;border-radius:9px}
+.reader.night{background:#151a24}
+.reader.night .pg{background:#1d2330}
+.reader.night .pg img{filter:invert(.9) hue-rotate(180deg) brightness(.95)}
+.reader.night .rbar{background:#1d2330f2;border-color:#2a3242;color:#e6e9ee}
+.reader.night .rbar .ic{background:#ffffff12}
+.reader.night .rbar .ic svg{stroke:#e6e9ee}
+.reflect{max-width:720px;margin:26px auto 0;background:#fff;border-radius:22px;padding:24px;border:1px solid #e3e7ec}
+.reader.night .reflect{background:#1d2330;border-color:#2a3242;color:#e6e9ee}
+.reflect .k{color:var(--maroon);font-size:13px;font-weight:600}
+.reflect h3{font-family:"Amiri",serif;font-size:26px;line-height:1.5}
+.reflect label{display:block;font-size:14px;font-weight:500;margin:14px 0 6px}
+.reflect textarea{width:100%;min-height:84px;font:inherit;font-size:15px;padding:12px 14px;border-radius:14px;border:1px solid var(--fog);background:var(--paper);resize:vertical;color:inherit}
+.reader.night .reflect textarea{background:#151a24;border-color:#2a3242}
+.reflect .saved{font-size:12px;color:var(--slate);height:18px}
+.reflect .done-btn{width:100%;justify-content:center;margin-top:10px;font-size:17px;padding:15px}
+.reflect .next{display:none;margin-top:12px;width:100%;justify-content:center}
+
+/* ===== Celebration ===== */
+.celebrate{position:fixed;inset:0;z-index:80;display:grid;place-items:center;background:#2A3242cc;backdrop-filter:blur(4px);opacity:0;pointer-events:none;transition:opacity .4s}
+.celebrate.show{opacity:1;pointer-events:auto}
+.celebrate .box{background:#fff;border-radius:28px;padding:30px 26px;max-width:380px;width:90%;text-align:center;transform:scale(.9);transition:transform .5s var(--ease)}
+.celebrate.show .box{transform:none}
+.celebrate .rose{margin:0 auto 10px;width:130px;height:130px;color:var(--navy)}
+.celebrate h3{font-family:"Amiri",serif;font-size:28px;line-height:1.4}
+.celebrate p{color:var(--slate);font-size:15px;margin:6px 0 18px}
+.celebrate .ayah{font-family:"Amiri",serif;font-size:20px;color:var(--maroon);margin-bottom:16px}
+.petal{position:fixed;top:-20px;width:10px;height:14px;border-radius:50% 50% 50% 0;z-index:90;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg);opacity:.2}}
+
+.toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,120px);background:var(--navy);color:#fff;padding:10px 20px;border-radius:12px;font-size:14px;z-index:95;transition:transform .4s var(--ease)}
+.toast.show{transform:translate(-50%,0)}
+
+@media (max-width:640px){
+  .today-card{grid-template-columns:1fr;text-align:center;justify-items:center}
+  .rose{width:140px;height:140px}
+  .sec-head h2{font-size:27px}
+  .archbox{max-width:340px;padding:0 24px 30px}
+  .archbox .sub{font-size:17px}
+  .hadith p{font-size:19px}
+  .st{grid-template-columns:52px minmax(0,1fr);gap:12px}
+  .st .node{width:52px;height:62px;font-size:22px;padding-bottom:9px}
+  .path:before,.path .fill{right:25px}
+  .st h3{font-size:21px}
+  .st .ayah{font-size:16.5px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="topbar">
+      <img src="logo.png" alt="مبادرة صلة">
+      <a class="pill" href="#journey">رحلة الأوراد</a>
+    </div>
+    <div class="archbox">
+      <img class="t" src="title.png" alt="ترياق القلوب">
+      <p class="sub">تأمُّلات وتدبُّرات <b>في سورة الفاتحة</b></p>
+      <p class="by">إعداد: فريق صلة</p>
+    </div>
+    <div class="hadith">
+      <p>«قَسَمْتُ الصَّلَاةَ بَيْنِي وَبَيْنَ عَبْدِي نِصْفَيْنِ، وَلِعَبْدِي مَا سَأَلَ»</p>
+      <small>حديث قدسي — أخرجه مسلم (٣٩٥)</small>
+    </div>
+    <div class="cta">
+      <button class="btn btn-main" id="heroBtn">ابدأ الورد الأول</button>
+      <a class="btn btn-ghost" href="#journey">استعرض الأوراد السبعة</a>
+    </div>
+  </div>
+</header>
+
+<section class="wrap today">
+  <div class="today-card">
+    <div class="rose" id="rose"></div>
+    <div>
+      <h2 id="tdKicker">وِردُ اليوم</h2>
+      <h3 id="tdTitle">—</h3>
+      <div class="meta" id="tdMeta"></div>
+      <button class="btn" id="tdBtn">ابدأ القراءة</button>
+    </div>
+  </div>
+  <p class="save-note">يُحفظ تقدّمك وتأملاتك على جهازك تلقائيًّا، دون حاجة إلى تسجيل.</p>
+</section>
+
+<section class="sec wrap" id="journey">
+  <div class="sec-head">
+    <div class="kicker">سبع آيات · سبعة أوراد</div>
+    <h2>رحلة الأوراد السبعة</h2>
+    <p>ورد يوميّ تقرؤه بتأنٍّ، ثم تقف بعده وقفة تدبر قصيرة تحملها معك إلى صلاتك، حتى تتمّ الكتيّب في أيام معدودة.</p>
+  </div>
+  <div class="path" id="path"><div class="fill" id="pathFill"></div></div>
+</section>
+
+<section class="sec wrap" id="toc">
+  <div class="sec-head">
+    <div class="kicker">فهرس الموضوعات</div>
+    <h2>تنقّل بين المحاور</h2>
+  </div>
+  <div class="toc" id="tocList"></div>
+</section>
+
+<section class="sec wrap" id="certSec">
+  <div class="sec-head">
+    <div class="kicker">ختام الرحلة</div>
+    <h2>بطاقة الإتمام</h2>
+    <p>إذا أتممت الأوراد السبعة، اكتب اسمك واحصل على بطاقة إتمام تحتفظ بها أو تشاركها.</p>
+  </div>
+  <div class="cert locked" id="cert">
+    <p class="lockmsg" id="certLock">تُفتح البطاقة بعد إتمام الأوراد السبعة.</p>
+    <div id="certForm" style="display:none">
+      <input id="certName" placeholder="اكتب اسمك كما تحب أن يظهر" maxlength="40">
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+        <button class="btn btn-maroon" id="certMake">إنشاء البطاقة</button>
+        <button class="btn btn-ghost" id="certSave" style="display:none">تحميل البطاقة</button>
+      </div>
+    </div>
+    <canvas id="certCanvas" width="1080" height="1350"></canvas>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <img class="logo" src="logo.png" alt="مبادرة صلة">
+    <p>مبادرة تُعنى بنشر ما يعين على تعظيم قدر الصلاة، والإحسان في إقامتها، والتفقه في أحكامها.</p>
+    <div class="social">
+      <a href="https://x.com/silllahs" target="_blank" rel="noopener" aria-label="منصة X"><svg viewBox="0 0 24 24"><path d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zm-1.1 18h1.7L6.3 3.9H4.5z"/></svg></a>
+      <a href="https://www.youtube.com/@silllahs" target="_blank" rel="noopener" aria-label="يوتيوب"><svg viewBox="0 0 24 24"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15.1V8.9l5.8 3.1z"/></svg></a>
+      <a href="https://www.instagram.com/silllahs" target="_blank" rel="noopener" aria-label="انستقرام"><svg viewBox="0 0 24 24"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 8.2a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4zM17.3 5.5a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zM12 2.2c2.7 0 3 0 4.1.1 2.7.1 4 1.4 4.1 4.1.1 1.1.1 1.4.1 4.1v3c0 2.7 0 3-.1 4.1-.1 2.7-1.4 4-4.1 4.1-1.1.1-1.4.1-4.1.1s-3 0-4.1-.1c-2.7-.1-4-1.4-4.1-4.1C3.7 16.5 3.7 16.2 3.7 13.5v-3c0-2.7 0-3 .1-4.1C3.9 3.7 5.2 2.4 7.9 2.3 9 2.2 9.3 2.2 12 2.2z"/></svg></a>
+      <a href="https://www.tiktok.com/@silllahs" target="_blank" rel="noopener" aria-label="تيك توك"><svg viewBox="0 0 24 24"><path d="M19.6 6.7a4.8 4.8 0 0 1-3.8-4.2V2h-3.4v13.7a2.9 2.9 0 1 1-2-2.7V9.5a6.3 6.3 0 1 0 5.4 6.2V8.8a8.2 8.2 0 0 0 4.8 1.5V6.9z"/></svg></a>
+      <a href="https://t.me/silllahs" target="_blank" rel="noopener" aria-label="تيليجرام"><svg viewBox="0 0 24 24"><path d="M21.9 4.3 18.7 19.4c-.2 1.1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.3-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.2 13.1 1.4 11.6c-1-.3-1.1-1 .2-1.5L20.5 2.8c.9-.3 1.6.2 1.4 1.5z"/></svg></a>
+      <a href="https://whatsapp.com/channel/0029Vav3pTC0lwguwzeSxt1H" target="_blank" rel="noopener" aria-label="قناة واتساب"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.3.8 3.2.7a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.2-.2-.4-.3z"/></svg></a>
+    </div>
+    <div class="foot-links">
+      <a href="tiryaq-alqulub.pdf" download>تحميل الكتيّب (PDF)</a>
+      <button id="shareBtn">مشاركة الموقع</button>
+      <button id="resetBtn">بدء الرحلة من جديد</button>
+    </div>
+    <p class="credit">تصميم وإعداد: محمد الشهري - للتواصل: 0564824329</p>
+  </div>
+</footer>
+
+<!-- Reader -->
+<div class="reader" id="reader" aria-hidden="true">
+  <div class="rbar">
+    <button class="ic" id="rClose" aria-label="إغلاق"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+    <div class="ttl"><b id="rTitle"></b><small id="rSub"></small></div>
+    <button class="ic" id="rNight" aria-label="الوضع الليلي"><svg viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+  </div>
+  <div class="rprog"><i id="rProg"></i></div>
+  <div class="rbody" id="rBody"></div>
+</div>
+
+<div class="celebrate" id="celebrate">
+  <div class="box">
+    <div class="rose" id="celRose"></div>
+    <h3 id="celTitle">أحسنت!</h3>
+    <div class="ayah q" id="celAyah"></div>
+    <p id="celText"></p>
+    <button class="btn btn-main" id="celBtn" style="width:100%;justify-content:center">متابعة</button>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+'use strict';
+const PORTIONS=[
+ {from:1,to:16,title:'المقدمة والاستعاذة',ayah:'أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ'},
+ {from:17,to:35,title:'البسملة والحمد',ayah:'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ · الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ'},
+ {from:36,to:51,title:'الرحمن الرحيم، ومالك يوم الدين',ayah:'الرَّحْمَٰنِ الرَّحِيمِ · مَالِكِ يَوْمِ الدِّينِ'},
+ {from:52,to:66,title:'مالك يوم الدين (تتمة)',ayah:'مَالِكِ يَوْمِ الدِّينِ'},
+ {from:67,to:86,title:'إياك نعبد وإياك نستعين',ayah:'إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ'},
+ {from:87,to:94,title:'اهدنا الصراط المستقيم',ayah:'اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ'},
+ {from:95,to:111,title:'صراط الذين أنعمت عليهم، والخاتمة',ayah:'صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ'}
+];
+const ORD=['الأول','الثاني','الثالث','الرابع','الخامس','السادس','السابع'];
+const TOC=[
+ ['مقدمة',3],['أعوذ بالله من الشيطان الرجيم',7],['بسم الله الرحمن الرحيم',17],['الحمد لله رب العالمين',26],
+ ['الرحمن الرحيم',36],['مالك يوم الدين',43],['إياك نعبد وإياك نستعين',67],['اهدنا الصراط المستقيم … ولا الضالين',87],['خاتمة',110]
+];
+const KEY='tiryaq.v1';
+const $=s=>document.querySelector(s);
+const ar=n=>Number(n).toLocaleString('ar-SA');
+const todayStr=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
+let S;
+try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){S={}}
+S.p=S.p||PORTIONS.map(()=>({far:0,last:0,done:null,n1:'',n2:''}));
+S.name=S.name||'';
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+
+const count=p=>p.to-p.from+1;
+const mins=p=>Math.max(5,Math.round(count(p)*1.2));
+const doneCount=()=>S.p.filter(x=>x.done).length;
+const nextIdx=()=>{const i=S.p.findIndex(x=>!x.done);return i<0?null:i};
+const pct=i=>{const x=S.p[i],p=PORTIONS[i];if(x.done)return 100;if(!x.far)return 0;return Math.round((x.far-p.from+1)/count(p)*100)};
+
+/* ---- Rosette ---- */
+function rose(el,light){
+  const R=60,C=75,gap=9,n=7;let h='<svg viewBox="0 0 150 150">';
+  for(let i=0;i<n;i++){
+    const a0=(i*360/n+gap/2)*Math.PI/180,a1=((i+1)*360/n-gap/2)*Math.PI/180;
+    const x0=C+R*Math.cos(a0),y0=C+R*Math.sin(a0),x1=C+R*Math.cos(a1),y1=C+R*Math.sin(a1);
+    const st=S.p[i].done?'#B5473A':(pct(i)>0?(light?'#848D9A':'#BDC7D4'):(light?'#DFE5EC':'#ffffff26'));
+    const stroke=S.p[i].done&&light?'#7A2E22':st;
+    h+=`<path class="seg" d="M${x0} ${y0}A${R} ${R} 0 0 1 ${x1} ${y1}" stroke="${stroke}"/>`;
+  }
+  h+='</svg><div class="center"><b>'+ar(doneCount())+'</b><span>من سبعة أوراد</span></div>';
+  el.innerHTML=h;
+}
+
+/* ---- Render ---- */
+function render(){
+  rose($('#rose'));
+  const ni=nextIdx(),dc=doneCount();
+  const doneToday=S.p.some(x=>x.done===todayStr());
+  if(ni===null){
+    $('#tdKicker').textContent='تمّت الرحلة';
+    $('#tdTitle').textContent='أتممت الأوراد السبعة، تقبّل الله منك';
+    $('#tdMeta').textContent='بطاقة الإتمام بانتظارك في الأسفل، ولك أن تعود إلى أي ورد متى شئت.';
+    $('#tdBtn').textContent='بطاقة الإتمام';$('#tdBtn').onclick=()=>$('#certSec').scrollIntoView();
+    $('#heroBtn').textContent='بطاقة الإتمام';$('#heroBtn').onclick=()=>$('#certSec').scrollIntoView();
+  }else{
+    const p=PORTIONS[ni],x=S.p[ni];
+    $('#tdKicker').textContent=doneToday?'أحسنت، أتممت وردًا اليوم — وهذا وردك القادم':(dc?'وِردُ اليوم':'ابدأ رحلتك');
+    $('#tdTitle').textContent='الورد '+ORD[ni]+': '+p.title;
+    $('#tdMeta').textContent='الصفحات '+ar(p.from)+'–'+ar(p.to)+' · '+ar(count(p))+' صفحة · نحو '+ar(mins(p))+' دقيقة'+(x.far?' · وصلت إلى صفحة '+ar(x.last||x.far):'');
+    const lbl=x.far?'أكمل القراءة':'ابدأ القراءة';
+    $('#tdBtn').textContent=lbl;$('#tdBtn').onclick=()=>openReader(ni);
+    $('#heroBtn').textContent=dc||x.far?'أكمل وردك':'ابدأ الورد الأول';$('#heroBtn').onclick=()=>openReader(ni);
+  }
+  // path
+  const path=$('#path');path.querySelectorAll('.st').forEach(e=>e.remove());
+  PORTIONS.forEach((p,i)=>{
+    const x=S.p[i],v=pct(i);
+    const cls=x.done?'done':(v>0?'prog':'');
+    const chip=x.done?'أُتمّ ✓':(v>0?'جارٍ · '+ar(v)+'٪':'لم يبدأ');
+    const d=document.createElement('div');d.className='st '+cls;
+    d.innerHTML=`<div class="node-wrap"><div class="node">${ar(i+1)}</div></div>
+    <button class="card"><div class="row"><span class="num">الورد ${ORD[i]}</span><span class="chip">${chip}</span></div>
+    <h3>${p.title}</h3><div class="ayah">﴿${p.ayah}﴾</div>
+    <div class="info"><span>الصفحات ${ar(p.from)}–${ar(p.to)}</span><span>${ar(count(p))} صفحة</span><span>نحو ${ar(mins(p))} دقيقة</span></div>
+    <div class="bar"><i></i></div></button>`;
+    d.querySelector('.card').onclick=()=>openReader(i);
+    path.appendChild(d);
+    requestAnimationFrame(()=>{d.querySelector('.bar i').style.width=v+'%'});
+    io.observe(d);
+  });
+  // path fill to last done station
+  requestAnimationFrame(()=>{
+    const sts=path.querySelectorAll('.st');let last=-1;S.p.forEach((x,i)=>{if(x.done)last=i});
+    const f=$('#pathFill');
+    if(last<0){f.style.height='0'}else{const el=sts[last];f.style.height=Math.max(0,el.offsetTop+38-30)+'px'}
+  });
+  // cert
+  const all=ni===null;
+  $('#cert').classList.toggle('locked',!all);
+  $('#certLock').style.display=all?'none':'block';
+  $('#certLock').textContent='تُفتح البطاقة بعد إتمام الأوراد السبعة — أتممت '+ar(dc)+' من '+ar(7)+'.';
+  $('#certForm').style.display=all?'block':'none';
+  if(S.name)$('#certName').value=S.name;
+}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+
+/* ---- TOC ---- */
+TOC.forEach(([t,pg])=>{
+  const b=document.createElement('button');
+  b.innerHTML=`<span class="q">${t}</span><small>ص ${ar(pg)}</small>`;
+  b.onclick=()=>{const i=PORTIONS.findIndex(p=>pg>=p.from&&pg<=p.to);openReader(i,pg)};
+  $('#tocList').appendChild(b);
+});
+
+/* ---- Reader ---- */
+let cur=-1,pio=null;
+function openReader(i,jump){
+  cur=i;const p=PORTIONS[i],x=S.p[i];
+  $('#rTitle').textContent='الورد '+ORD[i]+': '+p.title;
+  const body=$('#rBody');body.innerHTML='';
+  for(let n=p.from;n<=p.to;n++){
+    const d=document.createElement('div');d.className='pg';d.dataset.n=n;
+    d.innerHTML=`<img src="pages/${n}.webp" width="991" height="1406" alt="صفحة ${n}" loading="${n-p.from<2?'eager':'lazy'}" decoding="async"><span class="no">${ar(n)}</span>`;
+    body.appendChild(d);
+  }
+  const r=document.createElement('div');r.className='reflect';
+  r.innerHTML=`<div class="k">وقفة تدبر</div><h3>قبل أن تطوي وردك…</h3>
+  <label for="n1">ما المعنى الذي استوقفك في هذا الورد؟</label><textarea id="n1" placeholder="اكتب ما وقع في قلبك…"></textarea>
+  <label for="n2">ما الذي ستستحضره في صلاتك القادمة؟</label><textarea id="n2" placeholder="معنى أو عزم تحمله إلى صلاتك…"></textarea>
+  <div class="saved" id="savedMsg"></div>
+  <button class="btn btn-maroon done-btn" id="doneBtn">${x.done?'أتممتَ هذا الورد ✓':'أتممتُ الورد'}</button>
+  <button class="btn btn-ghost next" id="nextBtn"></button>`;
+  body.appendChild(r);
+  $('#n1').value=x.n1||'';$('#n2').value=x.n2||'';
+  let t;const onIn=()=>{x.n1=$('#n1').value;x.n2=$('#n2').value;clearTimeout(t);t=setTimeout(()=>{save();$('#savedMsg').textContent='حُفظت تأملاتك على جهازك'},400)};
+  $('#n1').oninput=onIn;$('#n2').oninput=onIn;
+  $('#doneBtn').onclick=()=>complete(i);
+  if(x.done)showNext(i);
+  // observer
+  if(pio)pio.disconnect();
+  pio=new IntersectionObserver(es=>{
+    es.forEach(e=>{if(e.isIntersecting){const n=+e.target.dataset.n;x.last=n;if(n>x.far)x.far=n;updProg();save()}});
+  },{root:body,threshold:.55});
+  body.querySelectorAll('.pg').forEach(e=>pio.observe(e));
+  updProg();
+  $('#reader').classList.add('open');$('#reader').setAttribute('aria-hidden','false');document.body.classList.add('lock');
+  history.pushState({r:1},'');
+  const target=jump||(x.last&&!x.done?x.last:null);
+  body.scrollTop=0;
+  if(target&&target>p.from){setTimeout(()=>{const el=body.querySelector(`.pg[data-n="${target}"]`);if(el)body.scrollTop=el.offsetTop-12},60)}
+}
+function updProg(){
+  const p=PORTIONS[cur],x=S.p[cur];const at=x.last||p.from;
+  $('#rSub').textContent='صفحة '+ar(at)+' من '+ar(p.to)+' · قرأت '+ar(pct(cur))+'٪ من الورد';
+  $('#rProg').style.width=pct(cur)+'%';
+}
+function closeReader(fromPop){
+  $('#reader').classList.remove('open');$('#reader').setAttribute('aria-hidden','true');document.body.classList.remove('lock');
+  if(pio)pio.disconnect();render();
+  if(!fromPop&&history.state&&history.state.r)history.back();
+}
+$('#rClose').onclick=()=>closeReader(false);
+window.addEventListener('popstate',()=>{if($('#reader').classList.contains('open'))closeReader(true)});
+$('#rNight').onclick=()=>{S.night=!S.night;$('#reader').classList.toggle('night',S.night);save()};
+if(S.night)$('#reader').classList.add('night');
+
+function showNext(i){
+  const b=$('#nextBtn');const n=S.p.findIndex((x,k)=>!x.done&&k!==i);
+  b.style.display='inline-flex';
+  if(n<0){b.textContent='إلى بطاقة الإتمام';b.onclick=()=>{closeReader(false);setTimeout(()=>$('#certSec').scrollIntoView(),400)}}
+  else{b.textContent='الانتقال إلى الورد '+ORD[n];b.onclick=()=>openReader(n)}
+}
+function complete(i){
+  const x=S.p[i],first=!x.done;
+  x.far=PORTIONS[i].to;if(!x.done)x.done=todayStr();save();updProg();
+  $('#doneBtn').textContent='أتممتَ هذا الورد ✓';showNext(i);
+  if(!first){toast('هذا الورد مُتمّ مسبقًا');return}
+  rose($('#celRose'),true);
+  const dc=doneCount();
+  $('#celTitle').textContent=dc===7?'تمّت الرحلة، تقبّل الله منك':'أتممتَ الورد '+ORD[i];
+  $('#celAyah').textContent='﴿'+PORTIONS[i].ayah+'﴾';
+  $('#celText').textContent=dc===7?'أتممت الأوراد السبعة. نسأل الله أن يجعل الفاتحة ترياقًا لقلبك في كل صلاة.':'بقي '+ar(7-dc)+' من الأوراد. موعدك القادم مع الورد '+ORD[nextIdx()]+' بإذن الله.';
+  $('#celebrate').classList.add('show');petals();
+}
+$('#celBtn').onclick=()=>$('#celebrate').classList.remove('show');
+function petals(){
+  const cs=['#7A2E22','#2A3242','#848D9A','#BDC7D4','#B5473A'];
+  for(let k=0;k<36;k++){const e=document.createElement('i');e.className='petal';e.style.left=Math.random()*100+'vw';e.style.background=cs[k%cs.length];e.style.animationDuration=(2.4+Math.random()*2.2)+'s';e.style.animationDelay=Math.random()*.6+'s';document.body.appendChild(e);setTimeout(()=>e.remove(),5500)}
+}
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2400)}
+
+/* ---- Certificate ---- */
+function wrapText(ctx,txt,x,y,maxW,lh){const w=txt.split(' ');let line='';const lines=[];w.forEach(word=>{const t=line?line+' '+word:word;if(ctx.measureText(t).width>maxW&&line){lines.push(line);line=word}else line=t});lines.push(line);lines.forEach((l,k)=>ctx.fillText(l,x,y+k*lh));return lines.length;}
+async function makeCert(){
+  const name=$('#certName').value.trim();if(!name){toast('اكتب اسمك أولًا');return}
+  S.name=name;save();
+  await document.fonts.load('700 80px Amiri');await document.fonts.load('500 30px "IBM Plex Sans Arabic"');
+  const c=$('#certCanvas'),x=c.getContext('2d'),W=1080,H=1350;
+  x.direction='rtl';x.textAlign='center';
+  x.fillStyle='#DFE5EC';x.fillRect(0,0,W,H);
+  // arch
+  x.save();x.beginPath();const ax=90,ay=110,aw=W-180,ah=H-220;
+  x.moveTo(ax,ay+ah);x.lineTo(ax,ay+ah*.42);x.bezierCurveTo(ax,ay+ah*.2,ax+aw*.22,ay+ah*.08,ax+aw/2,ay);x.bezierCurveTo(ax+aw*.78,ay+ah*.08,ax+aw,ay+ah*.2,ax+aw,ay+ah*.42);x.lineTo(ax+aw,ay+ah);x.closePath();
+  x.fillStyle='#fff';x.fill();x.lineWidth=3;x.strokeStyle='#BDC7D4';x.stroke();x.restore();
+  const ti=await img('title.png');const tw=520,th=tw*ti.height/ti.width;let y=250;x.drawImage(ti,(W-tw)/2,y,tw,th);y+=th+60;
+  x.fillStyle='#848D9A';x.font='500 30px "IBM Plex Sans Arabic"';x.fillText('بطاقة إتمام رحلة الأوراد السبعة',W/2,y);y+=115;
+  x.fillStyle='#2A3242';x.font='700 80px Amiri';x.fillText(name,W/2,y);y+=38;
+  x.fillStyle='#7A2E22';x.fillRect(W/2-60,y,120,4);y+=72;
+  x.fillStyle='#2A3242';x.font='400 34px Amiri';
+  const n=wrapText(x,'أتمّ قراءة كتيّب «ترياق القلوب: تأملات وتدبرات في سورة الفاتحة» في سبعة أوراد، نسأل الله أن يجعلها ترياقًا لقلبه في كل صلاة.',W/2,y,700,56);y+=(n-1)*56+70;
+  const d=new Date();x.fillStyle='#848D9A';x.font='400 26px "IBM Plex Sans Arabic"';
+  x.fillText(d.toLocaleDateString('ar-SA-u-ca-islamic-umalqura',{day:'numeric',month:'long',year:'numeric'}),W/2,y);
+  const lg=await img('logo.png');const lw=120,lh=lw*lg.height/lg.width;x.drawImage(lg,(W-lw)/2,Math.min(y+30,1235-lh-20),lw,lh);
+  x.fillStyle='#848D9A';x.font='400 22px "IBM Plex Sans Arabic"';x.fillText('silllahs.github.io/tiryaq',W/2,H-50);
+  c.style.display='block';$('#certSave').style.display='inline-flex';
+}
+function img(s){return new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=s})}
+$('#certMake').onclick=makeCert;
+$('#certSave').onclick=()=>{$('#certCanvas').toBlob(async b=>{
+  const f=new File([b],'ترياق-القلوب-بطاقة-إتمام.png',{type:'image/png'});
+  if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:'ترياق القلوب'});return}catch(e){}}
+  const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=f.name;a.click();
+},'image/png')};
+
+/* ---- Footer actions ---- */
+$('#shareBtn').onclick=async()=>{
+  const data={title:'ترياق القلوب',text:'ترياق القلوب — تأملات وتدبرات في سورة الفاتحة، في سبعة أوراد يومية. من مبادرة صلة.',url:location.href.split('#')[0]};
+  if(navigator.share){try{await navigator.share(data)}catch(e){}}else{try{await navigator.clipboard.writeText(data.url);toast('نُسخ رابط الموقع')}catch(e){}}
+};
+$('#resetBtn').onclick=()=>{if(confirm('سيُمسح تقدّمك وتأملاتك من هذا الجهاز لتبدأ الرحلة من جديد. هل تريد المتابعة؟')){S={p:PORTIONS.map(()=>({far:0,last:0,done:null,n1:'',n2:''})),name:''};save();render();window.scrollTo(0,0);toast('بدأت رحلة جديدة')}};
+
+render();
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}
+})();
+</script>
+</body>
+</html>
