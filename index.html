@@ -61,7 +61,8 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 /* ===== Today ===== */
 .today{margin-top:-6px;position:relative;z-index:3}
 .today-card{background:var(--navy);color:#fff;border-radius:24px;padding:24px;display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center;box-shadow:0 24px 50px -24px #2A3242aa;overflow:hidden;position:relative}
-.today-card:before{content:"";position:absolute;width:260px;height:260px;left:-90px;bottom:-140px;border-radius:50%;background:radial-gradient(closest-side,#7A2E2266,transparent)}
+.today-card:before{content:"";position:absolute;width:260px;height:260px;left:-90px;bottom:-140px;border-radius:50%;background:radial-gradient(closest-side,#7A2E2266,transparent);pointer-events:none;z-index:0}
+.today-card>*{position:relative;z-index:1}
 .rose{width:150px;height:150px;position:relative}
 .rose svg{width:100%;height:100%;transform:rotate(-90deg)}
 .rose .seg{fill:none;stroke-width:12;stroke-linecap:round;transition:stroke 1s var(--ease),opacity 1s}
