@@ -176,7 +176,43 @@ footer p{opacity:.75;font-size:14px;margin-top:8px}
 .petal{position:fixed;top:-20px;width:10px;height:14px;border-radius:50% 50% 50% 0;z-index:90;pointer-events:none;animation:fall linear forwards}
 @keyframes fall{to{transform:translateY(110vh) rotate(540deg);opacity:.2}}
 
-.toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,120px);background:var(--navy);color:#fff;padding:10px 20px;border-radius:12px;font-size:14px;z-index:95;transition:transform .4s var(--ease)}
+.toast{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom));left:50%;transform:translate(-50%,140px);background:var(--navy);color:#fff;padding:8px 8px 8px 18px;padding-right:18px;border-radius:14px;font-size:14px;z-index:95;transition:transform .4s var(--ease);display:flex;align-items:center;gap:14px;box-shadow:0 14px 30px -12px #2A3242aa;max-width:92vw}
+.toast #toastMsg{white-space:nowrap}
+.toast button{background:#ffffff1f;color:#fff;font-weight:600;font-size:13px;padding:7px 14px;border-radius:10px;display:none}
+.toast button.on{display:inline-block}
+/* reset controls */
+.ic-svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.acts{display:flex;align-items:center;gap:6px}
+.rw{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:var(--slate);background:var(--navy-soft);transition:background .25s,color .25s,transform .4s var(--ease)}
+.rw svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.rw:hover,.rw:focus-visible{background:var(--maroon-soft);color:var(--maroon);transform:rotate(-120deg)}
+.st .card{position:relative}
+.jbar{display:none;align-items:center;justify-content:space-between;gap:10px;background:#fff;border:1px solid #e6eaef;border-radius:16px;padding:10px 12px 10px 10px;padding-right:16px;margin-bottom:22px}
+.jbar.on{display:flex}
+.jbar span{font-size:14px;color:var(--slate)}
+.jbar span b{color:var(--navy);font-weight:600}
+.rall{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--maroon);background:var(--maroon-soft);padding:8px 14px;border-radius:11px;transition:background .25s}
+.rall:hover{background:#7A2E2226}
+.rall svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.today-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.today-card .tlink{margin-top:14px;font-size:13px;color:#fff;opacity:.7;display:inline-flex;align-items:center;gap:6px;padding:10px 6px}
+.today-card .tlink:hover{opacity:1}
+@media (max-width:640px){.today-actions{justify-content:center}}
+/* sheet */
+.sheet{position:fixed;inset:0;z-index:85;display:flex;align-items:flex-end;justify-content:center;background:#2A324299;opacity:0;pointer-events:none;transition:opacity .3s}
+.sheet.show{opacity:1;pointer-events:auto}
+.sheet .panel{background:#fff;width:100%;max-width:460px;border-radius:26px 26px 0 0;padding:14px 22px calc(22px + env(safe-area-inset-bottom));transform:translateY(100%);transition:transform .45s var(--ease);text-align:center}
+.sheet.show .panel{transform:none}
+.sheet .grab{width:42px;height:5px;border-radius:9px;background:var(--mist);margin:0 auto 18px}
+.sheet .ico{width:56px;height:56px;border-radius:50%;background:var(--maroon-soft);color:var(--maroon);display:grid;place-items:center;margin:0 auto 12px}
+.sheet .ico svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sheet h3{font-family:"Amiri",serif;font-size:25px;line-height:1.4}
+.sheet p{color:var(--slate);font-size:14.5px;margin:6px 0 14px}
+.sheet .opt{display:flex;align-items:center;gap:10px;justify-content:center;font-size:14px;margin-bottom:16px;cursor:pointer;user-select:none}
+.sheet .opt input{width:18px;height:18px;accent-color:var(--maroon)}
+.sheet .btns{display:grid;gap:8px}
+.sheet .btns .btn{justify-content:center;width:100%}
+@media (min-width:641px){.sheet{align-items:center}.sheet .panel{border-radius:26px}}
 .toast.show{transform:translate(-50%,0)}
 
 @media (max-width:640px){
@@ -226,7 +262,7 @@ footer p{opacity:.75;font-size:14px;margin-top:8px}
       <h2 id="tdKicker">وِردُ اليوم</h2>
       <h3 id="tdTitle">—</h3>
       <div class="meta" id="tdMeta"></div>
-      <button class="btn" id="tdBtn">ابدأ القراءة</button>
+      <div class="today-actions"><button class="btn" id="tdBtn">ابدأ القراءة</button><button class="tlink" id="tdReset" style="display:none"><svg class="ic-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg><span id="tdResetLbl"></span></button></div>
     </div>
   </div>
   <p class="save-note">يُحفظ تقدّمك وتأملاتك على جهازك تلقائيًّا، دون حاجة إلى تسجيل.</p>
@@ -238,6 +274,7 @@ footer p{opacity:.75;font-size:14px;margin-top:8px}
     <h2>رحلة الأوراد السبعة</h2>
     <p>ورد يوميّ تقرؤه بتأنٍّ، ثم تقف بعده وقفة تدبر قصيرة تحملها معك إلى صلاتك، حتى تتمّ الكتيّب في أيام معدودة.</p>
   </div>
+  <div class="jbar" id="jbar"><span id="jcount"></span><button class="rall" id="resetAll"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>إعادة الأوراد جميعها</button></div>
   <div class="path" id="path"><div class="fill" id="pathFill"></div></div>
 </section>
 
@@ -309,7 +346,20 @@ footer p{opacity:.75;font-size:14px;margin-top:8px}
     <button class="btn btn-main" id="celBtn" style="width:100%;justify-content:center">متابعة</button>
   </div>
 </div>
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status"><span id="toastMsg"></span><button id="toastAct"></button></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shTitle">
+  <div class="panel">
+    <div class="grab"></div>
+    <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></div>
+    <h3 id="shTitle"></h3>
+    <p id="shText"></p>
+    <label class="opt" id="shOpt"><input type="checkbox" id="shChk"> مسح تأملاتي المكتوبة أيضًا</label>
+    <div class="btns">
+      <button class="btn btn-maroon" id="shOk"></button>
+      <button class="btn btn-ghost" id="shNo">إلغاء</button>
+    </div>
+  </div>
+</div>
 
 <script>
 (function(){
@@ -386,14 +436,16 @@ function render(){
     const chip=x.done?'أُتمّ ✓':(v>0?'جارٍ · '+ar(v)+'٪':'لم يبدأ');
     const d=document.createElement('div');d.className='st '+cls;
     d.innerHTML=`<div class="node-wrap"><div class="node">${ar(i+1)}</div></div>
-    <button class="card"><div class="row"><span class="num">الورد ${ORD[i]}</span><span class="chip">${chip}</span></div>
+    <div class="card" role="button" tabindex="0" aria-label="فتح الورد ${ORD[i]}"><div class="row"><span class="num">الورد ${ORD[i]}</span><div class="acts">${v>0?`<button class="rw" aria-label="إعادة الورد ${ORD[i]}" title="إعادة الورد"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></button>`:''}<span class="chip">${chip}</span></div></div>
     <h3>${p.title}</h3><div class="ayah">﴿${p.ayah}﴾</div>
     <div class="info"><span>الصفحات ${ar(p.from)}–${ar(p.to)}</span><span>${ar(count(p))} صفحة</span><span>نحو ${ar(mins(p))} دقيقة</span></div>
-    <div class="bar"><i></i></div></button>`;
-    d.querySelector('.card').onclick=()=>openReader(i);
+    <div class="bar"><i></i></div></div>`;
+    const cd=d.querySelector('.card');cd.onclick=()=>openReader(i);
+    cd.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openReader(i)}};
+    const rb=d.querySelector('.rw');if(rb)rb.onclick=e=>{e.stopPropagation();resetOne(i)};
     path.appendChild(d);
     requestAnimationFrame(()=>{d.querySelector('.bar i').style.width=v+'%'});
-    io.observe(d);
+    if(rendered)d.classList.add('in');else io.observe(d);
   });
   // path fill to last done station
   requestAnimationFrame(()=>{
@@ -408,7 +460,17 @@ function render(){
   $('#certLock').textContent='تُفتح البطاقة بعد إتمام الأوراد السبعة — أتممت '+ar(dc)+' من '+ar(7)+'.';
   $('#certForm').style.display=all?'block':'none';
   if(S.name)$('#certName').value=S.name;
+  const any=S.p.some(x=>x.far||x.done);
+  $('#jbar').classList.toggle('on',any);
+  $('#jcount').innerHTML='أتممت <b>'+ar(dc)+'</b> من '+ar(7)+' أوراد';
+  // today-card reset link: for the current portion if started, else nothing
+  const tr=$('#tdReset');
+  if(ni!==null&&S.p[ni].far){tr.style.display='inline-flex';$('#tdResetLbl').textContent='البدء من أول الورد';tr.onclick=()=>resetOne(ni)}
+  else if(ni===null){tr.style.display='inline-flex';$('#tdResetLbl').textContent='ابدأ الرحلة من جديد';tr.onclick=resetAllAsk}
+  else tr.style.display='none';
+  rendered=true;
 }
+let rendered=false;
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
 
 /* ---- TOC ---- */
@@ -437,13 +499,13 @@ function openReader(i,jump){
   <div class="saved" id="savedMsg"></div>
   <button class="btn btn-maroon done-btn" id="doneBtn">${x.done?'أتممتَ هذا الورد ✓':'أتممتُ الورد'}</button>
   <button class="btn btn-ghost next" id="nextBtn"></button>
-  <button class="resetw" id="resetW">إعادة ضبط هذا الورد والبدء من أوله</button>`;
+  <button class="resetw" id="resetW">إعادة هذا الورد من أوله</button>`;
   body.appendChild(r);
   $('#n1').value=x.n1||'';$('#n2').value=x.n2||'';
   let t;const onIn=()=>{x.n1=$('#n1').value;x.n2=$('#n2').value;clearTimeout(t);t=setTimeout(()=>{save();$('#savedMsg').textContent='حُفظت تأملاتك على جهازك'},400)};
   $('#n1').oninput=onIn;$('#n2').oninput=onIn;
   $('#doneBtn').onclick=()=>complete(i);
-  $('#resetW').onclick=()=>{if(!confirm('سيعود الورد '+ORD[i]+' إلى بدايته ويُلغى إتمامه، وتبقى تأملاتك محفوظة. هل تريد المتابعة؟'))return;x.far=0;x.last=0;x.done=null;save();toast('أُعيد ضبط الورد '+ORD[i]);openReader(i)};
+  $('#resetW').onclick=()=>resetOne(i,true);
   if(x.done)showNext(i);
   // observer
   if(pio)pio.disconnect();
@@ -496,7 +558,36 @@ function petals(){
   const cs=['#7A2E22','#2A3242','#848D9A','#BDC7D4','#B5473A'];
   for(let k=0;k<36;k++){const e=document.createElement('i');e.className='petal';e.style.left=Math.random()*100+'vw';e.style.background=cs[k%cs.length];e.style.animationDuration=(2.4+Math.random()*2.2)+'s';e.style.animationDelay=Math.random()*.6+'s';document.body.appendChild(e);setTimeout(()=>e.remove(),5500)}
 }
-function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2400)}
+let tt;
+function toast(m,act,fn,ms){const t=$('#toast'),b=$('#toastAct');$('#toastMsg').textContent=m;
+  if(act){b.textContent=act;b.classList.add('on');b.onclick=()=>{t.classList.remove('show');fn()}}else b.classList.remove('on');
+  t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),ms||2400)}
+/* ---- Resets ---- */
+const blank=()=>({far:0,last:0,done:null,n1:'',n2:''});
+function resetOne(i,inReader){
+  const prev=JSON.stringify(S.p[i]);const x=S.p[i];
+  x.far=0;x.last=0;x.done=null;save();
+  if(inReader)openReader(i);else render();
+  toast('أُعيد الورد '+ORD[i]+' إلى بدايته','تراجع',()=>{S.p[i]=JSON.parse(prev);save();if($('#reader').classList.contains('open'))openReader(i);else render();toast('أُعيد كما كان')},6000);
+}
+function sheet(o){
+  $('#shTitle').textContent=o.title;$('#shText').textContent=o.text;$('#shOk').textContent=o.ok;
+  $('#shOpt').style.display=o.opt?'flex':'none';$('#shChk').checked=false;
+  $('#toast').classList.remove('show');const sh=$('#sheet');sh.classList.add('show');
+  const close=()=>sh.classList.remove('show');
+  $('#shNo').onclick=close;sh.onclick=e=>{if(e.target===sh)close()};
+  $('#shOk').onclick=()=>{close();o.go($('#shChk').checked)};
+}
+function resetAllAsk(){
+  sheet({title:'إعادة الأوراد جميعها؟',text:'ستعود الأوراد السبعة إلى بدايتها لتبدأ رحلة جديدة. تأملاتك تبقى محفوظة ما لم تختر مسحها.',ok:'نعم، أعد الأوراد',opt:true,go:wipe=>{
+    const prev=JSON.stringify(S);
+    S.p=S.p.map(x=>({far:0,last:0,done:null,n1:wipe?'':x.n1,n2:wipe?'':x.n2}));save();render();
+    document.getElementById('journey').scrollIntoView();
+    toast('بدأت رحلة جديدة','تراجع',()=>{S=JSON.parse(prev);save();render();toast('أُعيد تقدّمك كما كان')},7000);
+  }});
+}
+$('#resetAll').onclick=resetAllAsk;
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#sheet').classList.remove('show')});
 
 /* ---- Certificate ---- */
 function wrapText(ctx,txt,x,y,maxW,lh){const w=txt.split(' ');let line='';const lines=[];w.forEach(word=>{const t=line?line+' '+word:word;if(ctx.measureText(t).width>maxW&&line){lines.push(line);line=word}else line=t});lines.push(line);lines.forEach((l,k)=>ctx.fillText(l,x,y+k*lh));return lines.length;}
@@ -536,7 +627,7 @@ $('#shareBtn').onclick=async()=>{
   const data={title:'ترياق القلوب',text:'ترياق القلوب — تأملات وتدبرات في سورة الفاتحة، في سبعة أوراد يومية. من مبادرة صلة.',url:location.href.split('#')[0]};
   if(navigator.share){try{await navigator.share(data)}catch(e){}}else{try{await navigator.clipboard.writeText(data.url);toast('نُسخ رابط الموقع')}catch(e){}}
 };
-$('#resetBtn').onclick=()=>{if(confirm('سيُمسح تقدّمك وتأملاتك من هذا الجهاز لتبدأ الرحلة من جديد. هل تريد المتابعة؟')){S={p:PORTIONS.map(()=>({far:0,last:0,done:null,n1:'',n2:''})),name:''};save();render();window.scrollTo(0,0);toast('بدأت رحلة جديدة')}};
+$('#resetBtn').onclick=resetAllAsk;
 
 render();
 if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}
