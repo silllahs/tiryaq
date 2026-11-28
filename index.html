@@ -162,6 +162,7 @@ footer p{opacity:.75;font-size:14px;margin-top:8px}
 .reflect .saved{font-size:12px;color:var(--slate);height:18px}
 .reflect .done-btn{width:100%;justify-content:center;margin-top:10px;font-size:17px;padding:15px}
 .reflect .next{display:none;margin-top:12px;width:100%;justify-content:center}
+.resetw{display:block;margin:16px auto 0;font-size:13px;color:var(--slate);text-decoration:underline;text-underline-offset:4px}
 
 /* ===== Celebration ===== */
 .celebrate{position:fixed;inset:0;z-index:80;display:grid;place-items:center;background:#2A3242cc;backdrop-filter:blur(4px);opacity:0;pointer-events:none;transition:opacity .4s}
@@ -353,7 +354,7 @@ function rose(el,light){
     const stroke=S.p[i].done&&light?'#7A2E22':st;
     h+=`<path class="seg" d="M${x0} ${y0}A${R} ${R} 0 0 1 ${x1} ${y1}" stroke="${stroke}"/>`;
   }
-  h+='</svg><div class="center"><b>'+ar(doneCount())+'</b><span>من سبعة أوراد</span></div>';
+  const dc0=doneCount();h+='</svg><div class="center"><b>'+(dc0?ar(dc0):'ابدأ')+'</b><span>'+(dc0?'من سبعة أوراد':'رحلتك')+'</span></div>';
   el.innerHTML=h;
 }
 
@@ -435,12 +436,14 @@ function openReader(i,jump){
   <label for="n2">ما الذي ستستحضره في صلاتك القادمة؟</label><textarea id="n2" placeholder="معنى أو عزم تحمله إلى صلاتك…"></textarea>
   <div class="saved" id="savedMsg"></div>
   <button class="btn btn-maroon done-btn" id="doneBtn">${x.done?'أتممتَ هذا الورد ✓':'أتممتُ الورد'}</button>
-  <button class="btn btn-ghost next" id="nextBtn"></button>`;
+  <button class="btn btn-ghost next" id="nextBtn"></button>
+  <button class="resetw" id="resetW">إعادة ضبط هذا الورد والبدء من أوله</button>`;
   body.appendChild(r);
   $('#n1').value=x.n1||'';$('#n2').value=x.n2||'';
   let t;const onIn=()=>{x.n1=$('#n1').value;x.n2=$('#n2').value;clearTimeout(t);t=setTimeout(()=>{save();$('#savedMsg').textContent='حُفظت تأملاتك على جهازك'},400)};
   $('#n1').oninput=onIn;$('#n2').oninput=onIn;
   $('#doneBtn').onclick=()=>complete(i);
+  $('#resetW').onclick=()=>{if(!confirm('سيعود الورد '+ORD[i]+' إلى بدايته ويُلغى إتمامه، وتبقى تأملاتك محفوظة. هل تريد المتابعة؟'))return;x.far=0;x.last=0;x.done=null;save();toast('أُعيد ضبط الورد '+ORD[i]);openReader(i)};
   if(x.done)showNext(i);
   // observer
   if(pio)pio.disconnect();
@@ -450,7 +453,7 @@ function openReader(i,jump){
   body.querySelectorAll('.pg').forEach(e=>pio.observe(e));
   updProg();
   $('#reader').classList.add('open');$('#reader').setAttribute('aria-hidden','false');document.body.classList.add('lock');
-  history.pushState({r:1},'');
+  if(!(history.state&&history.state.r))history.pushState({r:1},'');
   const target=jump||(x.last&&!x.done?x.last:null);
   body.scrollTop=0;
   if(target&&target>p.from){setTimeout(()=>{const el=body.querySelector(`.pg[data-n="${target}"]`);if(el)body.scrollTop=el.offsetTop-12},60)}
