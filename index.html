@@ -673,10 +673,9 @@ function plural(n,f){ // f=[مفرد, مثنى, جمع, تمييز منصوب]
   if(r>=3&&r<=10)return f[2];if(r>=11)return f[3];return f[0];
 }
 function gcCount(path){
-  const now=new Date(),b=Math.floor(now.getTime()/6e5),mm=String(Math.floor(b/60)%60).padStart(2,'0'),ss=String(b%60).padStart(2,'0');
-  const t=new Date(now.getTime()+864e5),end=t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');
-  const u=GC+'/counter/'+encodeURIComponent(path)+'.json?start=2026-01-01T00:'+mm+':'+ss+'Z&end='+end;
-  return fetch(u).then(r=>r.ok?r.json():{count:'0'}).then(j=>parseInt(String(j.count||'0').replace(/\D/g,''))||0).catch(()=>0);
+  const base=GC+'/counter/'+encodeURIComponent(path)+'.json';
+  const num=j=>parseInt(String((j&&j.count)||'0').replace(/\D/g,''))||0;
+  return fetch(base,{cache:'no-store'}).then(r=>r.ok?r.json():null).then(num).catch(()=>0);
 }
 async function loadImpact(){
   const paths=['TOTAL','journey-done'];
